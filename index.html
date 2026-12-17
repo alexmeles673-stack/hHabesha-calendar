@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2d">
+  <meta name="description" content="Habesha Calendar - Ethiopian calendar, date converter, holidays and personal events.">
+  <title>Habesha Calendar</title>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" class="brand-icon">
+        <div><strong>Habesha Calendar</strong><small>ሀበሻ ካሌንደር</small></div>
+      </div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span><b data-i18n="dashboard">Dashboard</b></button>
+        <button class="nav-link" data-page="calendar"><span>▦</span><b data-i18n="calendar">Calendar</b></button>
+        <button class="nav-link" data-page="converter"><span>⇄</span><b data-i18n="converter">Date Converter</b></button>
+        <button class="nav-link" data-page="events"><span>✦</span><b data-i18n="events">My Events</b></button>
+        <button class="nav-link" data-page="holidays"><span>✿</span><b data-i18n="holidays">Holidays</b></button>
+        <button class="nav-link" data-page="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-note"><span class="flower">✿</span><p>Celebrate every season<br><strong>ዘመን በደስታ</strong></p></div>
+        <small>Version 1.0.0 · Offline ready</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span data-i18n="workspace">Your calendar</span><span class="crumb-dot">/</span><strong id="pageTitle">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="offline-pill"><i></i><span data-i18n="offlineReady">Offline ready</span></span>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+          <button class="lang-btn" id="languageToggle">አማ</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow" data-i18n="welcome">WELCOME TO YOUR TIME</p><h1><span data-i18n="goodDay">Make every day</span><br><em data-i18n="meaningful">meaningful.</em></h1><p class="subtext" data-i18n="welcomeText">Your Ethiopian dates, traditions and moments — all in one place.</p></div>
+          <div class="today-stamp"><span>✿</span><small data-i18n="today">TODAY</small><strong id="todayEth">—</strong><small id="todayGreg">—</small></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card green-card"><div class="stat-icon">☼</div><span data-i18n="ethiopianYear">Ethiopian Year</span><strong id="statYear">—</strong><small id="statMonth">—</small></article>
+          <article class="stat-card cream-card"><div class="stat-icon">▦</div><span data-i18n="month">Current Month</span><strong id="statMonthName">—</strong><small id="statDays">—</small></article>
+          <article class="stat-card gold-card"><div class="stat-icon">✿</div><span data-i18n="upcomingHolidays">Upcoming Holidays</span><strong id="statHolidays">—</strong><small data-i18n="thisYear">This Ethiopian year</small></article>
+          <article class="stat-card dark-card"><div class="stat-icon">✦</div><span data-i18n="savedEvents">My Saved Events</span><strong id="statEvents">0</strong><small data-i18n="onThisDevice">Saved on this device</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel calendar-preview">
+            <div class="panel-heading"><div><p class="eyebrow" data-i18n="yourMonth">YOUR MONTH</p><h2 id="dashboardMonth">—</h2></div><button class="text-btn" data-goto="calendar" data-i18n="viewCalendar">View calendar ↗</button></div>
+            <div class="week-mini" id="miniWeek"></div><div class="mini-calendar" id="miniCalendar"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow" data-i18n="comingUp">COMING UP</p><h2 data-i18n="nextMoments">Next moments</h2></div><button class="round-add" data-goto="events">＋</button></div>
+            <div id="dashboardEvents" class="event-list"></div>
+          </article>
+        </div>
+        <div class="quote-banner"><span class="quote-flower">✿</span><div><strong>“ዘመን ይለወጣል፣ ትዝታ ይቀራል።”</strong><p>Time changes, memories remain.</p></div><span class="banner-sun">☼</span></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="exploreTime">EXPLORE TIME</p><h1 data-i18n="ethiopianCalendar">Ethiopian Calendar</h1><p class="subtext" data-i18n="calendarSubtitle">Thirteen months, one beautiful tradition.</p></div><button class="primary-btn" id="goToday">◎ <span data-i18n="today">Today</span></button></div>
+        <article class="panel full-calendar">
+          <div class="calendar-toolbar"><button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button><div class="month-label"><h2 id="calendarMonth">—</h2><span id="calendarGregRange">—</span></div><button class="icon-btn" id="nextMonth" aria-label="Next month">›</button><select id="yearSelect" aria-label="Ethiopian year"></select></div>
+          <div class="weekdays" id="weekdays"></div><div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-legend"><span><i class="legend-today"></i><span data-i18n="today">Today</span></span><span><i class="legend-holiday"></i><span data-i18n="holiday">Holiday</span></span><span><i class="legend-event"></i><span data-i18n="personalEvent">Personal event</span></span></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-converter">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="bridgingCalendars">BRIDGING CALENDARS</p><h1 data-i18n="dateConverter">Date Converter</h1><p class="subtext" data-i18n="converterSubtitle">Move between Ethiopian and Gregorian dates with ease.</p></div></div>
+        <div class="converter-layout">
+          <article class="panel converter-card"><div class="converter-title"><span class="converter-symbol">✧</span><div><h2 data-i18n="ethiopianToGregorian">Ethiopian → Gregorian</h2><p data-i18n="convertFromEth">Convert an Ethiopian date</p></div></div>
+            <form id="ethToGregForm" class="date-form"><label data-i18n="ethiopianYear">Ethiopian Year<input id="ethYear" type="number" min="1" required></label><div class="form-row"><label data-i18n="month">Month<select id="ethMonth"></select></label><label data-i18n="day">Day<input id="ethDay" type="number" min="1" max="30" value="1" required></label></div><button class="primary-btn wide" type="submit" data-i18n="convertDate">Convert date →</button></form><div class="conversion-result" id="ethResult"><small data-i18n="result">RESULT</small><strong>—</strong></div>
+          </article>
+          <article class="panel converter-card"><div class="converter-title"><span class="converter-symbol gold-symbol">✧</span><div><h2 data-i18n="gregorianToEthiopian">Gregorian → Ethiopian</h2><p data-i18n="convertFromGreg">Convert a Gregorian date</p></div></div>
+            <form id="gregToEthForm" class="date-form"><label data-i18n="gregorianDate">Gregorian Date<input id="gregDate" type="date" required></label><button class="primary-btn wide" type="submit" data-i18n="convertDate">Convert date →</button></form><div class="conversion-result" id="gregResult"><small data-i18n="result">RESULT</small><strong>—</strong></div>
+          </article>
+        </div>
+        <p class="helper-note">ⓘ <span data-i18n="converterNote">Conversions use the Ethiopian calendar's 13-month structure and leap-year cycle.</span></p>
+      </section>
+
+      <section class="page" id="page-events">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="keepMoments">KEEP YOUR MOMENTS</p><h1 data-i18n="myEvents">My Events</h1><p class="subtext" data-i18n="eventsSubtitle">Your plans and memories, saved privately on this device.</p></div><button class="primary-btn" id="addEventBtn">＋ <span data-i18n="addEvent">Add event</span></button></div>
+        <article class="panel"><div class="panel-heading"><div><h2 data-i18n="yourEvents">Your events</h2><p class="muted" data-i18n="localOnly">Stored locally — no account needed.</p></div><input class="search-input" id="eventSearch" placeholder="Search events…" data-i18n-placeholder="searchEvents"></div><div id="eventsList" class="events-table"></div></article>
+        <div class="panel backup-panel"><div><h3 data-i18n="yourData">Your data belongs to you</h3><p data-i18n="backupText">Export your events as a backup file or restore them later.</p></div><div class="backup-actions"><button class="secondary-btn" id="exportBackup">↓ <span data-i18n="exportBackup">Export backup</span></button><label class="secondary-btn file-label">↑ <span data-i18n="restoreBackup">Restore backup</span><input type="file" id="importBackup" accept="application/json" hidden></label></div></div>
+      </section>
+
+      <section class="page" id="page-holidays">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="heritage">OUR HERITAGE</p><h1 data-i18n="ethiopianHolidays">Ethiopian Holidays</h1><p class="subtext" data-i18n="holidaysSubtitle">Celebrate the days that bring us together.</p></div></div>
+        <div class="holiday-grid" id="holidayGrid"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="makeItYours">MAKE IT YOURS</p><h1 data-i18n="settings">Settings</h1><p class="subtext" data-i18n="settingsSubtitle">Personalize your calendar experience.</p></div></div>
+        <div class="settings-layout">
+          <article class="panel settings-card"><h2 data-i18n="appearance">Appearance</h2><div class="setting-row"><div><strong data-i18n="darkMode">Dark mode</strong><p data-i18n="darkModeDesc">A softer look for low-light environments.</p></div><button class="switch" id="darkSwitch" role="switch" aria-checked="false"><span></span></button></div><div class="setting-row"><div><strong data-i18n="language">Language</strong><p data-i18n="languageDesc">Choose your preferred language.</p></div><select id="languageSelect"><option value="en">English</option><option value="am">አማርኛ</option></select></div></article>
+          <article class="panel settings-card"><h2 data-i18n="notifications">Notifications</h2><div class="setting-row"><div><strong data-i18n="eventNotifications">Event reminders</strong><p data-i18n="notificationDesc">Allow browser notifications for reminders.</p></div><button class="secondary-btn" id="enableNotifications" data-i18n="enable">Enable</button></div></article>
+          <article class="panel settings-card about-card"><div class="about-mark">✿</div><div><p class="eyebrow" data-i18n="aboutApp">ABOUT THE APPLICATION</p><h2>Habesha Calendar</h2><p>ሀበሻ ካሌንደር · Version 1.0.0</p><div class="developer-credit"><strong>Developed by Kalkidan Aemro</strong><span>University of Gondar</span><span>Student ID: 00558</span></div></div></article>
+        </div>
+      </section>
+      <footer class="footer">
+        <span class="footer-brand">✿ Habesha Calendar</span>
+        <span class="footer-credit">Developed by <strong>Kalkidan Aemro</strong></span>
+        <span class="footer-university">University of Gondar · Student ID: <strong>00558</strong></span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="eventDialog" class="event-dialog"><form id="eventForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">YOUR MOMENT</p><h2 id="dialogTitle">Add an event</h2></div><button type="button" class="icon-btn" id="closeDialog">×</button></div><input type="hidden" id="eventId"><label>Event title<input id="eventTitle" maxlength="80" required placeholder="e.g. Family celebration"></label><div class="form-row"><label>Ethiopian date<input id="eventEthDate" placeholder="2018-01-01" required></label><label>Category<select id="eventCategory"><option>Personal</option><option>Family</option><option>Work</option><option>Study</option><option>Reminder</option></select></label></div><label>Notes<textarea id="eventNotes" rows="3" placeholder="Add a note (optional)"></textarea></label><label class="check-label"><input type="checkbox" id="eventReminder"> Remind me on this date</label><div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Save event</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/database.js"></script><script src="js/calendar.js"></script><script src="js/holidays.js"></script><script src="js/app.js"></script>
+</body>
+</html>
